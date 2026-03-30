@@ -1,0 +1,196 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Currency Converter</title>
+    <style>
+        :root {
+            --surface: #ffffff;
+            --background: #f0f4f8;
+            --primary: #1e3a8a;
+            --secondary: #2563eb;
+            --accent: #10b981;
+            --text: #0f172a;
+            --muted: #64748b;
+            --error: #ef4444;
+            --border: #cbd5e1;
+        }
+
+        * {
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: "Inter", "Segoe UI", Tahoma, Geneva, Verdana, sans-serif;
+            max-width: 680px;
+            margin: 40px auto;
+            padding: 0 16px;
+            background-color: var(--background);
+            color: var(--text);
+        }
+
+        .container {
+            background-color: var(--surface);
+            padding: 32px;
+            border-radius: 20px;
+            box-shadow: 0 18px 40px rgba(15, 23, 42, 0.12);
+            border: 1px solid var(--border);
+            margin-bottom: 24px;
+        }
+
+        h1 {
+            color: var(--primary);
+            text-align: center;
+            margin-bottom: 24px;
+            font-size: 1.9rem;
+            letter-spacing: 0.01em;
+        }
+
+        .form-group {
+            margin-bottom: 18px;
+        }
+
+        label {
+            display: block;
+            margin-bottom: 8px;
+            font-weight: 600;
+            color: var(--text);
+        }
+
+        input[type="text"], input[type="number"] {
+            width: 100%;
+            padding: 14px 14px;
+            border: 1px solid var(--border);
+            border-radius: 12px;
+            font-size: 1rem;
+            color: var(--text);
+            background-color: #fff;
+        }
+
+        input:focus {
+            border-color: var(--secondary);
+            outline: none;
+            box-shadow: 0 0 0 4px rgba(37, 99, 235, 0.12);
+        }
+
+        button {
+            background: linear-gradient(135deg, var(--secondary), var(--primary));
+            color: white;
+            padding: 14px 20px;
+            border: none;
+            border-radius: 12px;
+            cursor: pointer;
+            font-size: 1rem;
+            width: 100%;
+            font-weight: 700;
+            transition: transform 0.18s ease, box-shadow 0.18s ease;
+        }
+
+        button:hover {
+            transform: translateY(-1px);
+            box-shadow: 0 8px 20px rgba(37, 99, 235, 0.25);
+        }
+
+        .result, .error {
+            margin-top: 24px;
+            padding: 22px;
+            border-radius: 14px;
+            box-shadow: 0 14px 30px rgba(15, 23, 42, 0.08);
+            text-align: center;
+            border: 1px solid transparent;
+        }
+
+        .result {
+            background: linear-gradient(180deg, #ecfdf5 0%, #f3f9f5 100%);
+            border-color: #6ee7b7;
+        }
+
+        .error {
+            background: linear-gradient(180deg, #fef2f2 0%, #fff5f5 100%);
+            color: var(--error);
+            border-color: #fca5a5;
+        }
+
+        .result h3, .error h3 {
+            margin-bottom: 12px;
+            font-size: 1.18rem;
+            letter-spacing: 0.01em;
+        }
+
+        .result p, .error p {
+            margin: 4px 0;
+        }
+
+        .result p strong {
+            font-size: 1.3rem;
+            color: #1f2937;
+        }
+
+        .info {
+            text-align: center;
+            color: var(--muted);
+            font-size: 0.9rem;
+            margin-top: 16px;
+        }
+
+        @media (max-width: 600px) {
+            body {
+                margin: 20px auto;
+            }
+
+            .container {
+                padding: 22px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h1>🌍 Currency Converter</h1>
+
+        <form method="POST">
+            <div class="form-group">
+                <label for="amount">Amount:</label>
+                <input type="number" id="amount" name="amount" step="0.01" min="0" required
+                       placeholder="Enter amount (e.g., 100)" value="{{ amount }}">
+            </div>
+
+            <div class="form-group">
+                <label for="base_currency">From Currency:</label>
+                <input type="text" id="base_currency" name="base_currency" maxlength="3"
+                       placeholder="e.g., USD" required value="{{ base_currency }}">
+            </div>
+
+            <div class="form-group">
+                <label for="target_currency">To Currency:</label>
+                <input type="text" id="target_currency" name="target_currency" maxlength="3"
+                       placeholder="e.g., EUR" required value="{{ target_currency }}">
+            </div>
+
+            <button type="submit">Convert Currency</button>
+        </form>
+
+        {% if result %}
+        <div class="result">
+            <h3>Conversion Result</h3>
+            <p><strong>{{ result.amount }} {{ result.base_currency|upper }}</strong> equals</p>
+            <p><strong>{{ result.converted_amount }} {{ result.target_currency|upper }}</strong></p>
+            <p><small>Exchange rate: 1 {{ result.base_currency|upper }} = {{ result.rate }} {{ result.target_currency|upper }}</small></p>
+        </div>
+        {% endif %}
+
+        {% if error %}
+        <div class="error">
+            <h3>Error</h3>
+            <p>{{ error }}</p>
+        </div>
+        {% endif %}
+
+        <div class="info">
+            <p>Supported currencies: 3-letter codes like USD, EUR, GBP, JPY, etc.</p>
+            <p>Rates are cached for 10 minutes to improve performance.</p>
+        </div>
+    </div>
+</body>
+</html>
